@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Slide Rush</title>
+<style>
+:root{--ink:#17131f;--paper:#fff4dd;--hot:#ff5a3c;--gold:#ffc53a;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--ink);color:var(--paper);font:700 16px/1.35 system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+button{font:inherit;font-weight:800;min-height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--paper);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.big{background:var(--hot);color:#fff;font-size:22px;min-height:62px;padding:0 40px}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 0 var(--ink)}
+#hud>*{position:absolute}
+#score{left:calc(18px + var(--sl));top:calc(12px + var(--st));font-size:34px;font-weight:900;font-variant-numeric:tabular-nums}
+#time{right:calc(18px + var(--sr));top:calc(12px + var(--st));font-size:34px;font-weight:900;font-variant-numeric:tabular-nums}
+#time.low{color:var(--hot)}
+#combo{left:calc(18px + var(--sl));top:calc(58px + var(--st));font-size:20px;color:var(--gold)}
+#combo i{display:block;height:6px;width:110px;border-radius:3px;background:var(--gold);transform-origin:0 50%;margin-top:4px}
+#msg{left:0;right:0;top:30%;text-align:center;font-size:clamp(44px,12vw,96px);font-weight:900}
+.sheet{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:calc(20px + var(--st)) calc(20px + var(--sr)) calc(20px + var(--sb)) calc(20px + var(--sl));background:#17131fb8;overflow:auto}
+h1{font-size:clamp(46px,11vw,88px);line-height:.95;font-weight:900}
+.sheet p{max-width:34ch;font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+kbd{background:var(--paper);color:var(--ink);border-radius:6px;padding:2px 8px;font:inherit}
+#final{font-size:64px;font-weight:900;line-height:1}
+#delta{color:var(--gold)}
+#touch>*{position:fixed}
+#zone{left:0;bottom:0;width:50%;height:70%}
+#knob{width:104px;height:104px;margin:-52px;border-radius:50%;border:4px solid #fff8;opacity:0;pointer-events:none}
+#knob::after{content:"";position:absolute;inset:24px;border-radius:50%;background:#fffc;transform:var(--k,none)}
+.pad{width:92px;height:92px;border-radius:50%;padding:0;background:#fff4ddd9}
+.pad.on{background:var(--gold)}
+#bGas{right:calc(20px + var(--sr));bottom:calc(92px + var(--sb))}
+#bSlide{right:calc(122px + var(--sr));bottom:calc(24px + var(--sb));background:#ff5a3ce0;color:#fff}
+#bSlide.on{background:var(--gold);color:var(--ink)}
+#mute{position:fixed;z-index:2;right:calc(16px + var(--sr));top:calc(60px + var(--st));min-height:44px;padding:0 14px;font-size:14px;background:#0006;color:var(--paper)}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="Game"></canvas>
+<div id="hud" hidden><div id="score">0</div><div id="time">45</div><div id="combo" hidden><span></span><i></i></div><div id="msg" aria-live="polite"></div></div>
+<div id="touch" hidden><div id="zone"></div><div id="knob"></div><button class="pad" id="bGas">GAS</button><button class="pad" id="bSlide">SLIDE</button></div>
+<button id="mute">Sound on</button>
+<section id="title" class="sheet"><h1>Slide Rush</h1><p id="how"></p><button class="big" id="go">Play today's level</button><p id="next"></p></section>
+<section id="end" class="sheet" hidden><div id="final">0</div><p id="delta"></p><div class="row"><button class="big" id="again">Again</button><button id="home">Menu</button></div></section>
+<script src="kit.js"></script><script src="sim.js"></script><script src="main.js"></script>
+</body>
+</html>
